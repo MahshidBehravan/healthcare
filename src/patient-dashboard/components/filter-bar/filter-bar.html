@@ -1,0 +1,90 @@
+ <!-- Header card -->
+  <div class="mb-8 flex flex-col md:flex-row md:items-end justify-between gap-6 bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="space-y-1">
+      <h2 class="text-3xl font-extrabold text-slate-900 dark:text-white">Patient Dashboard</h2>
+      <p class="text-slate-500 dark:text-slate-400">Monitoring real-time patient status and admissions.</p>
+    </div>
+
+    <div class="flex flex-wrap gap-4">
+      <!-- Facility -->
+      <div class="flex flex-col gap-1.5 min-w-[240px]">
+        <label  for="facility-select" class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 ml-1">Facility</label>
+        <div class="relative">
+          <select
+            id="facility-select"
+            class="w-full pl-10 pr-4 py-2.5 bg-background-light dark:bg-slate-800 border-none rounded-lg text-sm font-medium focus:ring-2 focus:ring-primary appearance-none cursor-pointer"
+            [value]="value.facility"
+            (change)="update({ facility: ($any($event.target).value) })"
+          >
+            @for (f of facilities; track f) {
+              <option [value]="f">{{ f }}</option>
+            }
+          </select>
+          <span class="material-symbols-outlined absolute left-3 top-2.5 text-slate-400 text-lg">local_hospital</span>
+          <span class="material-symbols-outlined absolute right-3 top-2.5 text-slate-400 text-lg pointer-events-none">expand_more</span>
+        </div>
+      </div>
+
+      <!-- Unit -->
+      <div class="flex flex-col gap-1.5 min-w-[200px]">
+        <label class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 ml-1">Unit</label>
+        <div class="relative">
+          <select
+            class="w-full pl-10 pr-4 py-2.5 bg-background-light dark:bg-slate-800 border-none rounded-lg text-sm font-medium focus:ring-2 focus:ring-primary appearance-none cursor-pointer"
+            [value]="value.unit"
+            (change)="update({ unit: ($any($event.target).value) })"
+          >
+            @for (u of units; track u) {
+              <option [value]="u">{{ u }}</option>
+            }
+          </select>
+          <span class="material-symbols-outlined absolute left-3 top-2.5 text-slate-400 text-lg">bed</span>
+          <span class="material-symbols-outlined absolute right-3 top-2.5 text-slate-400 text-lg pointer-events-none">expand_more</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Search + Tabs -->
+  <div class="mb-6 flex flex-col lg:flex-row gap-4 items-center justify-between">
+    <div class="relative w-full lg:max-w-md">
+      <input
+        class="w-full pl-11 pr-4 py-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl focus:ring-2 focus:ring-primary focus:border-transparent placeholder-slate-400 text-sm shadow-sm"
+        placeholder="Search by name, ID, or province..."
+        type="text"
+        [value]="value.search"
+        (input)="update({ search: ($any($event.target).value) })"
+      />
+      <span class="material-symbols-outlined absolute left-4 top-3 text-slate-400">search</span>
+    </div>
+
+    <div class="flex gap-2 w-full lg:w-auto overflow-x-auto pb-2 lg:pb-0">
+      <button
+        class="px-4 py-2 text-sm font-semibold rounded-lg shadow-sm whitespace-nowrap"
+        [class.bg-primary]="value.tab==='all'"
+        [class.text-white]="value.tab==='all'"
+        [class.bg-white]="value.tab!=='all'"
+        [class.dark:bg-slate-900]="value.tab!=='all'"
+        [class.border]="value.tab!=='all'"
+        [class.border-slate-200]="value.tab!=='all'"
+        [class.dark:border-slate-800]="value.tab!=='all'"
+        [class.text-slate-600]="value.tab!=='all'"
+        [class.dark:text-slate-300]="value.tab!=='all'"
+        (click)="update({ tab: 'all' })"
+      >
+        All Patients
+      </button>
+
+      <button
+        class="px-4 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-sm font-semibold rounded-lg hover:bg-slate-50 transition-colors whitespace-nowrap flex items-center gap-2"
+        [class.ring-2]="value.tab==='opportunities'"
+        [class.ring-primary]="value.tab==='opportunities'"
+        (click)="update({ tab: 'opportunities' })"
+      >
+        Opportunities
+        <span class="bg-amber-100 text-amber-700 px-1.5 py-0.5 rounded text-[10px] font-bold">{{ opportunitiesCount }}</span>
+      </button>
+
+    
+    </div>
+  </div>

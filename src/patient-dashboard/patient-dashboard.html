@@ -1,0 +1,29 @@
+<app-navbar title="Care Pro" userInitials="MB" />
+
+<main class="max-w-[1440px] mx-auto px-6 py-8">
+  <app-filter-bar
+    [value]="store.filters()"
+    [facilities]="store.facilities"
+    [units]="store.units"
+    [opportunitiesCount]="store.opportunitiesCount()"
+    (filtersChange)="store.updateFilters($event)"
+  />
+
+  <app-patient-list
+    [patients]="store.pagedPatients()"
+    (view)="onView($event)"
+    (menu)="onMenu($event)"
+  />
+
+  <app-pagination
+    [page]="store.page()"
+    [pages]="store.pages()"
+    [showing]="store.pagedPatients().length"
+    [total]="store.filteredPatients().length"
+    (prev)="store.prevPage()"
+    (next)="store.nextPage()"
+    (select)="store.setPage($event)"
+  />
+</main>
+
+<app-footer />

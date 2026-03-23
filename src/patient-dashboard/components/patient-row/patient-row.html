@@ -1,0 +1,86 @@
+<div class="group bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl px-5 py-4 flex flex-col md:grid md:grid-cols-12 md:items-center gap-4 hover:shadow-lg hover:border-primary/40 transition-all duration-200">
+
+  <!-- Patient -->
+  <div class="col-span-3 flex items-center gap-4 min-w-0">
+    <div class="h-11 w-11 shrink-0 rounded-full bg-gradient-to-br from-primary/20 to-primary/10 flex items-center justify-center text-primary font-bold text-sm">
+      {{ patient.initials }}
+    </div>
+
+    <div class="min-w-0">
+      <h3 class="font-semibold text-slate-900 dark:text-white truncate">
+        {{ patient.name }}
+      </h3>
+      <p class="text-xs text-slate-400">
+        ID: {{ patient.id }}
+      </p>
+    </div>
+  </div>
+
+  <!-- Facility -->
+  <div class="col-span-2 text-center">
+    <p class="text-sm font-semibold text-slate-700 dark:text-slate-300">
+      {{ patient.facility }}
+    </p>
+    <p class="text-xs text-slate-400">
+      {{ patient.unit }}
+    </p>
+  </div>
+
+  <!-- Date -->
+  <div class="col-span-2 text-center">
+    <p class="text-sm font-medium text-slate-600 dark:text-slate-400">
+      {{ patient.submissionDate }}
+    </p>
+  </div>
+
+  <!-- Tags -->
+  <div class="col-span-2 flex flex-wrap justify-center gap-1.5">
+    @for (tag of patient.provinceTags; track tag) {
+      <span class="px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 text-[10px] font-semibold tracking-wide">
+        {{ tag }}
+      </span>
+    }
+  </div>
+
+  <!-- Opportunity -->
+  <div class="col-span-2 flex justify-center">
+    
+    <!-- none -->
+    @if (patient.opportunity === 'none') {
+      <span class="text-xs text-slate-400 italic">
+        No opportunities
+      </span>
+    }
+
+    <!-- doctor -->
+    @if (patient.opportunity === 'doctorSuggestion') {
+      <div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-50 dark:bg-amber-900/20 text-amber-700 dark:text-amber-300 text-xs font-semibold shadow-sm">
+        <span class="material-symbols-outlined text-[16px]">clinical_notes</span>
+        Doctor Suggestion
+      </div>
+    }
+
+    <!-- medical -->
+    @if (patient.opportunity === 'medicalInfo') {
+      <div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-indigo-50 dark:bg-indigo-900/20 text-indigo-700 dark:text-indigo-300 text-xs font-semibold shadow-sm">
+        <span class="material-symbols-outlined text-[16px]">medical_information</span>
+        Medical Info
+      </div>
+    }
+
+  </div>
+
+  <!-- Actions -->
+  <div class="col-span-1 flex justify-end gap-1">
+    <button class="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+            (click)="view.emit(patient)">
+      <span class="material-symbols-outlined text-[20px]">visibility</span>
+    </button>
+
+    <button class="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+            (click)="menu.emit(patient)">
+      <span class="material-symbols-outlined text-[20px]">more_vert</span>
+    </button>
+  </div>
+
+</div>
