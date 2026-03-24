@@ -21,7 +21,22 @@ export class PatientDashboard {
     console.log('view', p);
   }
 
-  onMenu(p: Patient) {
-    console.log('menu', p);
+  onMenu(event: { type: string; patient: Patient }) {
+   const id = event.patient.id;
+
+  switch (event.type) {
+
+    case 'ltc':
+      window.open(`/patients/forms/ltc/${id}`, '_blank');
+      break;
+
+    case 'bc':
+      window.open(`/patients/forms/bc/${id}`, '_blank');
+      break;
+
+    case 'po':
+      window.open(`/patients/forms/po/${id}`, '_blank');
+      break;
   }
+}
 }

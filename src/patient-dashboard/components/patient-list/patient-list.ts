@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
-import { PatientRow } from "../patient-row/patient-row";
 import { Patient } from '../../models/patient.model';
+import { PatientRow } from '../patient-row/patient-row';
 
 @Component({
   selector: 'app-patient-list',
@@ -10,10 +10,18 @@ import { Patient } from '../../models/patient.model';
 })
 export class PatientList {
 @Input() patients: Patient[] = [];
-  @Output() view = new EventEmitter<Patient>();
-  @Output() menu = new EventEmitter<Patient>();
+@Output() view = new EventEmitter<Patient>();
+@Output() menu = new EventEmitter<{ type: string; patient: Patient }>();
 
   trackById(_: number, p: Patient) {
     return p.id;
   }
+
+  onView(patient: Patient) {
+  this.view.emit(patient);
+}
+
+onMenu(event: { type: string; patient: Patient }) {
+  this.menu.emit(event);
+}
 }

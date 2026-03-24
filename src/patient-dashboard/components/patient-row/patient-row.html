@@ -44,15 +44,13 @@
 
   <!-- Opportunity -->
   <div class="col-span-2 flex justify-center">
-    
-    <!-- none -->
+
     @if (patient.opportunity === 'none') {
       <span class="text-xs text-slate-400 italic">
         No opportunities
       </span>
     }
 
-    <!-- doctor -->
     @if (patient.opportunity === 'doctorSuggestion') {
       <div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-50 dark:bg-amber-900/20 text-amber-700 dark:text-amber-300 text-xs font-semibold shadow-sm">
         <span class="material-symbols-outlined text-[16px]">clinical_notes</span>
@@ -60,7 +58,6 @@
       </div>
     }
 
-    <!-- medical -->
     @if (patient.opportunity === 'medicalInfo') {
       <div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-indigo-50 dark:bg-indigo-900/20 text-indigo-700 dark:text-indigo-300 text-xs font-semibold shadow-sm">
         <span class="material-symbols-outlined text-[16px]">medical_information</span>
@@ -71,16 +68,40 @@
   </div>
 
   <!-- Actions -->
-  <div class="col-span-1 flex justify-end gap-1">
-    <button class="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition"
-            (click)="view.emit(patient)">
-      <span class="material-symbols-outlined text-[20px]">visibility</span>
+  <div class="col-span-1 flex justify-end gap-1 relative">
+    <button
+      class="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+      (click)="view.emit(patient)"
+    >
+      <!-- <span class="material-symbols-outlined text-[20px]">visibility</span> -->
     </button>
 
-    <button class="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition"
-            (click)="menu.emit(patient)">
+    <button
+      type="button"
+      class="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+      (click)="toggleMenu($event)"
+    >
       <span class="material-symbols-outlined text-[20px]">more_vert</span>
     </button>
+
+    @if (isMenuOpen) {
+      <div
+        class="absolute right-0 top-11 z-50 w-52 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-lg dark:border-slate-700 dark:bg-slate-900"
+      >
+        @for (form of availableForms; track form.key) {
+          <button
+            type="button"
+            class="flex w-full items-center gap-3 px-4 py-3 text-left text-sm text-slate-700 transition hover:bg-slate-50 dark:text-slate-200 dark:hover:bg-slate-800"
+            (click)="openForm(form.key)"
+          >
+            <span class="material-symbols-outlined text-[18px]">
+              {{ form.icon }}
+            </span>
+            {{ form.label }}
+          </button>
+        }
+      </div>
+    }
   </div>
 
 </div>

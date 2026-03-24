@@ -1,9 +1,9 @@
 import { Component } from '@angular/core';
-import { PatientDashboard } from '../patient-dashboard/patient-dashboard';
+import { RouterOutlet } from "@angular/router";
 
 @Component({
   selector: 'app-root',
-  imports: [PatientDashboard],
+  imports: [RouterOutlet],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })

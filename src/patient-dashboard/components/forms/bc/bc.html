@@ -1,0 +1,129 @@
+<div class="max-w-3xl mx-auto rounded-xl border border-slate-200 bg-white p-8 shadow-sm">
+  <h2 class="mb-6 text-2xl font-bold text-slate-800">New Patient For BC</h2>
+
+  <form [formGroup]="patientForm" (ngSubmit)="onSubmit()" class="space-y-6">
+    <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+      <div>
+        <label class="block text-sm font-medium text-slate-600">First Name</label>
+        <input
+          type="text"
+          formControlName="firstName"
+          class="mt-1 w-full rounded-lg border p-2"
+        />
+        @if (firstName?.touched && firstName?.invalid) {
+          <p class="mt-1 text-sm text-red-600">
+            First name is required and must be at least 2 characters.
+          </p>
+        }
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-slate-600">Last Name</label>
+        <input
+          type="text"
+          formControlName="lastName"
+          class="mt-1 w-full rounded-lg border p-2"
+        />
+        @if (lastName?.touched && lastName?.invalid) {
+          <p class="mt-1 text-sm text-red-600">
+            Last name is required and must be at least 2 characters.
+          </p>
+        }
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+      <div>
+        <label class="block text-sm font-medium text-slate-600">Date of Birth</label>
+        <input
+          type="date"
+          formControlName="dateOfBirth"
+          class="mt-1 w-full rounded-lg border p-2"
+        />
+        @if (dateOfBirth?.touched && dateOfBirth?.invalid) {
+          <p class="mt-1 text-sm text-red-600">Date of birth is required.</p>
+        }
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-slate-600">Gender</label>
+        <select formControlName="gender" class="mt-1 w-full rounded-lg border p-2">
+          <option value="">Select gender</option>
+          @for (item of genders; track item) {
+            <option [value]="item">{{ item }}</option>
+          }
+        </select>
+        @if (gender?.touched && gender?.invalid) {
+          <p class="mt-1 text-sm text-red-600">Gender is required.</p>
+        }
+      </div>
+    </div>
+
+    <div>
+      <label class="block text-sm font-medium text-slate-600">Phone Number</label>
+      <input
+        type="tel"
+        formControlName="phone"
+        class="mt-1 w-full rounded-lg border p-2"
+      />
+      @if (phone?.touched && phone?.invalid) {
+        <p class="mt-1 text-sm text-red-600">Enter a valid phone number.</p>
+      }
+    </div>
+
+    <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+      <div>
+        <label class="block text-sm font-medium text-slate-600">Province</label>
+        <select formControlName="province" class="mt-1 w-full rounded-lg border p-2">
+          <option value="">Select province</option>
+          @for (item of provinces; track item) {
+            <option [value]="item">{{ item }}</option>
+          }
+        </select>
+        @if (province?.touched && province?.invalid) {
+          <p class="mt-1 text-sm text-red-600">Province is required.</p>
+        }
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-slate-600">Facility</label>
+        <select formControlName="facility" class="mt-1 w-full rounded-lg border p-2">
+          <option value="">Select facility</option>
+          @for (item of facilities; track item) {
+            <option [value]="item">{{ item }}</option>
+          }
+        </select>
+        @if (facility?.touched && facility?.invalid) {
+          <p class="mt-1 text-sm text-red-600">Facility is required.</p>
+        }
+      </div>
+    </div>
+
+    <div>
+      <label class="block text-sm font-medium text-slate-600">Notes</label>
+      <textarea
+        rows="3"
+        formControlName="notes"
+        class="mt-1 w-full rounded-lg border p-2"
+      ></textarea>
+    </div>
+
+    <div class="flex justify-end gap-3 pt-4">
+      <button
+        type="button"
+        (click)="onReset()"
+        class="rounded-lg border px-4 py-2 text-slate-600 hover:bg-slate-50"
+      >
+        Reset
+      </button>
+
+      <button
+        type="submit"
+        [disabled]="patientForm.invalid"
+        class="rounded-lg bg-blue-600 px-6 py-2 text-white disabled:cursor-not-allowed disabled:opacity-50"
+      >
+        Save Patient
+      </button>
+    </div>
+  </form>
+</div>
