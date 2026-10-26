@@ -5,14 +5,18 @@ import { Bc } from '../patient-dashboard/components/forms/bc/bc';
 import { Po } from '../patient-dashboard/components/forms/po/po';
 
 export const routes: Routes = [
-    {
-         path: 'patients',
+  {
+    path: '',
+    redirectTo: 'patients',
+    pathMatch: 'full'
+  },
+  {
+    path: 'patients',
     children: [
       { path: '', component: PatientDashboard },
       { path: 'forms/ltc/:id', component: Ltc },
       { path: 'forms/bc/:id', component: Bc },
       { path: 'forms/po/:id', component: Po }
-
     ]
-    }
+  }
 ];
